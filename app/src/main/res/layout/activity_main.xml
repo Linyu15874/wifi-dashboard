@@ -13,15 +13,23 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="随身 WiFi 只读仪表盘"
+            android:text="随身 WiFi 管理面板"
             android:textSize="20sp"
             android:textStyle="bold"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="只读查询 + 可控设置（写操作均需二次确认）"
+            android:textSize="12sp"
+            android:textColor="#888888"
             android:paddingBottom="12dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="服务商查询（免登录）"
+            android:text="─ 连接配置 ─"
             android:textSize="15sp"
             android:textStyle="bold"
             android:paddingTop="4dp" />
@@ -34,14 +42,6 @@
             android:inputType="number"
             android:text="30845462" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="路由器本地管理（只读）"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:paddingTop="12dp" />
-
         <EditText
             android:id="@+id/etRouter"
             android:layout_width="match_parent"
@@ -50,27 +50,35 @@
             android:inputType="textUri"
             android:text="http://192.168.0.1" />
 
-        <EditText
-            android:id="@+id/etRouterUser"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="管理用户名"
-            android:text="admin" />
+            android:orientation="horizontal">
 
-        <EditText
-            android:id="@+id/etRouterPass"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="管理密码"
-            android:inputType="textPassword"
-            android:text="admin" />
+            <EditText
+                android:id="@+id/etRouterUser"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:hint="管理用户名"
+                android:text="admin" />
+
+            <EditText
+                android:id="@+id/etRouterPass"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:hint="管理密码"
+                android:inputType="textPassword"
+                android:text="admin" />
+        </LinearLayout>
 
         <Button
             android:id="@+id/btnRefresh"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="刷新数据"
-            android:layout_marginTop="12dp" />
+            android:text="刷新状态（只读）"
+            android:layout_marginTop="8dp" />
 
         <TextView
             android:id="@+id/tvStatus"
@@ -85,10 +93,189 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textIsSelectable="true"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:lineSpacingExtra="2dp"
-            android:paddingTop="12dp"
-            android:text="点击“刷新数据”开始加载。" />
+            android:paddingTop="8dp"
+            android:text="点“刷新状态”查看套餐、流量和设备信息。" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="─ WiFi 设置 ─"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:paddingTop="16dp" />
+
+        <Button
+            android:id="@+id/btnLoadWifi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="读取当前 WiFi 配置" />
+
+        <EditText
+            android:id="@+id/etSsid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="WiFi 名称 (SSID)" />
+
+        <EditText
+            android:id="@+id/etWifiPwd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="WiFi 密码"
+            android:inputType="textPassword" />
+
+        <EditText
+            android:id="@+id/etSecurity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="加密方式 security（0=开放 1=WEP 2+=WPA）"
+            android:inputType="number" />
+
+        <Button
+            android:id="@+id/btnApplyWifiConfig"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="保存名称/密码/加密并重启 WiFi"
+            android:layout_marginTop="4dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp">
+
+            <Button
+                android:id="@+id/btnWifiOn"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="开启 WiFi" />
+
+            <Button
+                android:id="@+id/btnWifiOff"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="关闭 WiFi" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnHideSsid"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="隐藏 SSID" />
+
+            <Button
+                android:id="@+id/btnShowSsid"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="显示 SSID" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etChannel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="信道（数字，0=自动）"
+            android:inputType="number" />
+
+        <Button
+            android:id="@+id/btnApplyChannel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="应用信道并重启 WiFi" />
+
+        <EditText
+            android:id="@+id/etBandType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="频段 bandType（数字）"
+            android:inputType="number" />
+
+        <Button
+            android:id="@+id/btnApplyBand"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="应用频段并重启 WiFi" />
+
+        <EditText
+            android:id="@+id/etMaxConn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="最大连接数（数字）"
+            android:inputType="number" />
+
+        <Button
+            android:id="@+id/btnApplyMaxConn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="应用最大连接数并重启 WiFi" />
+
+        <EditText
+            android:id="@+id/etAcs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="ACS（0=手动 1=自动）"
+            android:inputType="number" />
+
+        <Button
+            android:id="@+id/btnApplyAcs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="应用 ACS 并重启 WiFi" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="─ 设备控制（危险操作） ─"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#B00020"
+            android:paddingTop="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnReboot"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="重启设备" />
+
+            <Button
+                android:id="@+id/btnPowerOff"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="关机" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnFactoryReset"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="恢复出厂设置（清除所有配置）"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="提示：重启/关机会让当前 WiFi 断开，App 将暂时无法连接。写操作前请确认手机仍连着此 WiFi。"
+            android:textSize="12sp"
+            android:textColor="#888888"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp" />
 
     </LinearLayout>
 </ScrollView>
