@@ -273,6 +273,10 @@ public class MainActivity extends Activity {
                 sessionAuth = basic(user, pass);
                 login(base, sessionAuth);
                 final JSONObject w = new JSONObject(httpGet(base + "/api/wifisettings/get", null));
+                String pretty;
+                try { pretty = w.toString(2); }
+                catch (Exception e) { pretty = w.toString(); }
+                final String wifiJson = pretty;
                 main.post(new Runnable() { @Override public void run() {
                     etSsid.setText(String.valueOf(w.opt("devName")));
                     etWifiPwd.setText(String.valueOf(w.opt("password")));
@@ -281,7 +285,7 @@ public class MainActivity extends Activity {
                     etBandType.setText(String.valueOf(w.opt("bandType")));
                     etMaxConn.setText(String.valueOf(w.opt("maxConnNum")));
                     tvStatus.setText("已读取 WiFi 配置（可修改后保存）");
-                    tvResult.setText(w.toString(2));
+                    tvResult.setText(wifiJson);
                 }});
                 try {
                     JSONObject acs = new JSONObject(httpGet(base + "/api/wifiacs/get", null));
